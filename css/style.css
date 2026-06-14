@@ -1,0 +1,345 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    cursor: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #030303;
+    color: #00ff37;
+    font-family: 'Courier New', Courier, monospace;
+    overflow-x: hidden;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+#custom-cursor {
+    width: 12px;
+    height: 22px;
+    background-color: #00ff37;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100010;
+    animation: blinkCursor 0.8s infinite steps(2, start);
+    box-shadow: 0 0 8px #00ff37;
+}
+
+@keyframes blinkCursor {
+    to {
+        visibility: hidden;
+    }
+}
+
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+    padding: 20px;
+    text-align: center;
+}
+
+.retro-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 250px;
+    height: 15px;
+    border: 2px solid #00ff37;
+    background: transparent;
+    margin-bottom: 20px;
+}
+
+.retro-progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+.retro-progress::-webkit-progress-value {
+    background: #00ff37;
+}
+
+.retro-progress::-moz-progress-bar {
+    background: #00ff37;
+}
+
+.glitch {
+    text-shadow: 0 0 5px #00ff37, 2px 0px 1px #ff003c;
+}
+
+.subtext {
+    color: #007718;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.subtext-alert {
+    color: #8a001e;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+#main-content {
+    display: none;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #00ff37;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 1.4rem;
+    margin: 0;
+    text-shadow: 0 0 3px #00ff37;
+}
+
+.admin-btn {
+    background: transparent;
+    border: 1px solid #ff003c;
+    color: #ff003c;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    animation: pulseBorder 2s infinite ease-in-out;
+}
+
+.admin-btn:hover {
+    background: #ff003c;
+    color: #000;
+    box-shadow: 0 0 12px #ff003c;
+}
+
+@keyframes pulseBorder {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 5px #ff003c;
+    }
+}
+
+.view-section {
+    animation: monitorScan 0.2s ease-in-out;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+#feed-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-art {
+    border: 1px solid #00440f;
+    padding: 20px;
+    background: #010101;
+}
+
+.post-art h3 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: #00ff37;
+}
+
+.post-art p {
+    margin: 0;
+    color: #b3ffbe;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.post-art time {
+    font-size: 0.75rem;
+    color: #00881b;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px dashed #00ff37;
+    color: #00ff37;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.download-btn:hover {
+    background: rgba(0, 255, 55, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 55, 0.3);
+    border-style: solid;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100001;
+}
+
+.modal-content {
+    background: #050505;
+    border: 2px solid #ff003c;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.15);
+    animation: modalSlideIn 0.2s ease-out;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #ff003c;
+    font-size: 1.6rem;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 5px #ff003c;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #ff003c;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    background: #000;
+    border: 1px solid #ff003c;
+    color: #ff003c;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 5px rgba(255, 0, 60, 0.5);
+}
+
+#fake-login-form button {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #ff003c;
+    color: #ff003c;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+#fake-login-form button:hover {
+    background: #ff003c;
+    color: #000;
+    box-shadow: 0 0 10px #ff003c;
+}
+
+#login-status-msg {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.status-loading {
+    color: #00ff37;
+}
+
+.status-error {
+    color: #ff003c;
+    font-weight: bold;
+    text-shadow: 0 0 3px #ff003c;
+    animation: blinkCursor 0.3s infinite steps(2, start);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes monitorScan {
+    from {
+        opacity: 0.4;
+        transform: scaleY(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

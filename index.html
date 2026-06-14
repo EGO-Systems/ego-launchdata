@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGO // CORE_INTERFACE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <div class="scanlines"></div>
+
+    <section id="loading-screen">
+        <progress class="retro-progress" value="0" max="100"></progress>
+        <p class="glitch">ESTABLISHING CONNECTION TO 'EGO' COGNITIVE CORE...</p>
+        <p class="subtext">WARNING: UNAUTHORIZED RASTREADOR DETECTED.</p>
+    </section>
+
+    <main id="main-content">
+        <header class="terminal-header">
+            <h1>EGO // DIAGNOSTIC_TERMINAL_V4.1</h1>
+            <button id="btn-admin-login" class="admin-btn">[RESTRICTED_ACCESS]</button>
+        </header>
+
+        <section id="view-feed-screen" class="view-section">
+            <h2>[DECRYPTED_FILES]</h2>
+            <div id="feed-container"></div>
+        </section>
+    </main>
+
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h3>EGO // SECURE_GATEWAY_V4.1</h3>
+            <p class="subtext-alert">ENTER HOST CORE MASTER CREDENTIALS</p>
+
+            <form id="fake-login-form" novalidate>
+                <div class="input-group">
+                    <label for="username">> OPERATOR_ID:</label>
+                    <input type="text" id="username" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">> ACCESS_KEY:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" id="submit-login-btn">> REQUEST_DECRYPTION</button>
+            </form>
+
+            <div id="login-status-msg" class="hidden"></div>
+        </div>
+    </div>
+
+    <script src="script/script.js"></script>
+</body>
+
+</html>
